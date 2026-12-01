@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Momentum Podcasts — Short-form clips for podcasts</title>
+  <title>Momentum Podcasts | Short-form clips for podcasts</title>
   <meta name="description" content="Momentum Podcasts turns podcast episodes into Shorts. See our recent work and book a call.">
-  <meta name="theme-color" content="#0a0a0b">
+  <meta name="theme-color" content="#080808">
   <link rel="canonical" href="https://momentumpodcasts.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Momentum Podcasts">
@@ -14,63 +14,81 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="top">
-    <div class="wrap top-row">
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Main">
       <a class="brand" href="#" aria-label="Momentum Podcasts, back to top">
         <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5h8l9 11-9 11H3l9-11z"/><path d="M15 5h7l9 11-9 11h-7l9-11z" opacity=".55"/></svg>
-        <span>Momentum Podcasts</span>
+        <span>Momentum</span>
       </a>
-      <a class="btn btn-small" href="#book"><span>Book a call</span></a>
-    </div>
+      <div class="nav-links">
+        <a href="#work" data-needs-clips>Our Work</a>
+        <a href="#book">Book</a>
+      </div>
+      <a class="btn btn-nav" href="#book">Book a Call <span aria-hidden="true">→</span></a>
+    </nav>
   </header>
 
   <main id="main">
     <section class="hero">
-      <div class="wrap">
-        <p class="eyebrow">Short-form for podcasts</p>
-        <h1>Clips that give your podcast <em>momentum.</em></h1>
-        <p class="lede">We turn long episodes into Shorts people actually watch. Have a look at the work, then book a call.</p>
-        <div class="actions">
-          <a class="btn" href="#book"><span>Book a call</span></a>
-          <a class="link-arrow" id="see-work" href="#work">See the work <span aria-hidden="true">↓</span></a>
+      <div class="wrap hero-row">
+        <div class="hero-copy">
+          <p class="badge">Short-form clips for podcasts</p>
+          <h1>Turn Your Podcast Into <span class="hl">Shorts</span> That Get <span class="hl">More Views</span></h1>
+          <p class="sub">We cut your long episodes into Shorts people actually watch. Pick a time for a call, or watch some of our work below.</p>
+          <a class="see-work" href="#work" data-needs-clips>See our work <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-book" id="book">
+          <div class="calendar" id="calendar">
+            <a class="btn btn-glow" href="https://calendly.com/samuelmomentumpodcasts/call" target="_blank" rel="noopener">Open the calendar <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="fallback">Calendar not loading? <a href="https://calendly.com/samuelmomentumpodcasts/call" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
         </div>
       </div>
     </section>
 
-    <section class="work" id="work" hidden>
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Recent work</h2>
-          <p class="hint">Tap a clip to play</p>
-        </div>
-        <ul class="grid" id="grid"></ul>
+    <section class="reel-section" id="work" aria-label="Our work" hidden>
+      <div class="reel" id="reel"></div>
+      <div class="reel-bar">
+        <button class="arrow" id="reel-prev" type="button" aria-label="Previous clips" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="reel-hint">Tap a clip for sound</p>
+        <button class="arrow" id="reel-next" type="button" aria-label="More clips" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </div>
     </section>
 
-    <section class="book" id="book">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Book a call</h2>
-          <p class="hint">An easy call to get more views</p>
-        </div>
-        <div class="calendar" id="calendar">
-          <a class="btn" href="https://calendly.com/samuelmomentumpodcasts/call" target="_blank" rel="noopener"><span>Open the calendar</span></a>
-        </div>
-        <p class="fallback">Calendar not loading? <a href="https://calendly.com/samuelmomentumpodcasts/call" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+    <section class="closing">
+      <div class="wrap center">
+        <h2>Let's get your podcast <span class="hl">more views</span></h2>
+        <p class="sub">An easy call to get more views. Pick a time that suits you.</p>
+        <a class="btn btn-glow" href="#book">Book a Call <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>
 
   <footer class="foot">
     <div class="wrap foot-row">
-      <span>© <span id="year">2026</span> Momentum Podcasts</span>
-      <a href="#book">Book a call</a>
+      <div class="foot-brand">
+        <a class="brand" href="#" aria-label="Momentum Podcasts, back to top">
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5h8l9 11-9 11H3l9-11z"/><path d="M15 5h7l9 11-9 11h-7l9-11z" opacity=".55"/></svg>
+          <span>Momentum Podcasts</span>
+        </a>
+        <p>Short-form clips for podcasts.</p>
+        <p class="copy">© <span id="year">2026</span> Momentum Podcasts</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <p class="foot-title">Navigate</p>
+        <a href="#work" data-needs-clips>Our Work</a>
+        <a href="#book">Book a Call</a>
+      </nav>
     </div>
   </footer>
 

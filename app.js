@@ -325,6 +325,85 @@
     if (e.target === player) closeClip(); // click on the backdrop
   });
 
+  /* ---------- Views: count up once, when the figures scroll into view ---------- */
+  var stats = document.getElementById("stats");
+  var COUNT_MS = 2000;
+
+  // Written out in full with commas: 512671294 reads "512,671,294".
+  function showFigure(stat, value) {
+    stat.querySelector(".stat-fig").textContent = Math.floor(value).toLocaleString("en-US");
+  }
+
+  // A figure with data-to-max and data-step-max grows on every visit: each page load adds a
+  // random amount (at least 1, never more than data-step-max) to the number this browser saw
+  // last time. On reaching data-to-max it starts again from data-to. A first visit, or a
+  // browser that will not remember, starts somewhere between the two.
+  var STAT_KEY = "momentum-views";
+  function targetFor(stat) {
+    var min = Number(stat.getAttribute("data-to")) || 0;
+    var max = Number(stat.getAttribute("data-to-max"));
+    var stepMax = Number(stat.getAttribute("data-step-max"));
+    if (!(max > min) || !(stepMax > 0)) return min;
+
+    var last = NaN;
+    try { last = Number(localStorage.getItem(STAT_KEY)); } catch (e) { /* storage blocked */ }
+
+    var value;
+    if (last >= min && last < max) {
+      value = last + 1 + Math.floor(Math.random() * stepMax);
+      if (value >= max) value = min + (value - max);
+    } else {
+      value = min + Math.floor(Math.random() * (max - min));
+    }
+    try { localStorage.setItem(STAT_KEY, String(value)); } catch (e) { /* storage blocked */ }
+    return value;
+  }
+
+  function countUp(stat, delay) {
+    var target = targetFor(stat);
+    var start = 0;
+    stat.classList.add("is-counting");
+    showFigure(stat, 0);
+    function step(now) {
+      if (!start) start = now + delay;
+      var t = Math.min(Math.max((now - start) / COUNT_MS, 0), 1);
+      var eased = 1 - Math.pow(1 - t, 4); // quick at first, settling at the end
+      if (t < 1) {
+        showFigure(stat, target * eased);
+        requestAnimationFrame(step);
+      } else {
+        showFigure(stat, target);
+        stat.classList.remove("is-counting");
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  var animateStats = stats && !reduceMotion && "IntersectionObserver" in window;
+  var statsWatched = false;
+  if (animateStats) {
+    stats.classList.add("is-waiting");
+  } else if (stats) {
+    // No count-up for this visitor: show each figure's final number straight away.
+    stats.querySelectorAll(".stat[data-to]").forEach(function (stat) { showFigure(stat, targetFor(stat)); });
+  }
+
+  // The calendar above grows when it loads and pushes the figures down the page, so watching
+  // starts only once it has settled. Otherwise the count could run before it is on screen.
+  function watchStats() {
+    if (!animateStats || statsWatched) return;
+    statsWatched = true;
+    var statsIo = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (e) { return e.isIntersecting; })) return;
+      statsIo.disconnect();
+      stats.classList.replace("is-waiting", "is-in");
+      // Only figures with data-to count; the rest simply fade in with the section.
+      stats.querySelectorAll(".stat[data-to]").forEach(function (stat, i) { countUp(stat, i * 140); });
+    }, { threshold: 0.45 });
+    statsIo.observe(stats);
+  }
+  setTimeout(watchStats, 5000); // in case the calendar never loads
+
   /* ---------- Calendar (loaded only when it is about to scroll into view) ---------- */
   var calendar = document.getElementById("calendar");
   var calendarLoaded = false;
@@ -340,11 +419,14 @@
     s.src = "https://assets.calendly.com/assets/external/widget.js";
     s.async = true;
     s.onload = function () {
-      if (!window.Calendly) return;
-      calendar.replaceChildren();
-      calendar.classList.add("is-live");
-      window.Calendly.initInlineWidget({ url: CALENDAR_URL, parentElement: calendar });
+      if (window.Calendly) {
+        calendar.replaceChildren();
+        calendar.classList.add("is-live");
+        window.Calendly.initInlineWidget({ url: CALENDAR_URL, parentElement: calendar });
+      }
+      watchStats();
     };
+    s.onerror = watchStats;
     document.body.appendChild(s);
   }
 
